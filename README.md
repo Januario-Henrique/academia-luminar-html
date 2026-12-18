@@ -1,8 +1,36 @@
-# Academia Luminar — HTML / CSS / JS version
+# Academia Luminar — versão HTML + CSS + JavaScript
 
-Home tutoring platform for Academia Luminar (Luanda). Plain HTML, CSS and JavaScript; data in `localStorage` (no backend).
+Reforço escolar ao domicílio em Luanda. Versão em JavaScript puro do projecto React,
+**apenas com dados mock** (guardados no `localStorage`). Sem fetch, sem axios, sem backend.
 
-**Run:** open `index.html` in the browser (or use Live Server).
-**Test accounts:** `parent@luminar.ao / parent123` · `tutor@luminar.ao / tutor123` · `admin@luminar.ao / admin123`
+## Como abrir
+Faça duplo clique em `index.html` (ou use a extensão Live Server do VS Code).
+Não precisa de instalar nada.
 
-Features: PT/EN switch, role-based dashboards (parent, tutor, admin), CRUD with validation and messages for children, lessons and tutors, enrollments, approval and payments.
+## Ficheiros
+| Ficheiro | Função |
+|---|---|
+| `index.html` | Página única, carrega os scripts |
+| `style.css` | Design (azul / dourado) |
+| `data.js` | Dados mock: planos, utilizadores, filhos, pedidos, pagamentos |
+| `i18n.js` | Traduções PT / EN e formato de valores (Kz) |
+| `script.js` | Lógica: store (localStorage), rotas `#/...`, páginas, CRUD, exportações |
+| `libs/` | xlsx, jsPDF e autotable (exportar Excel/PDF offline) |
+
+## Contas de teste
+| Perfil | Email | Palavra-passe |
+|---|---|---|
+| Encarregado | parent@luminar.ao | parent123 |
+| Professor | tutor@luminar.ao | tutor123 |
+| Admin | admin@luminar.ao | admin123 |
+
+## Funcionalidades
+- PT / EN, registo, login, recuperar palavra-passe (código demo mostrado no ecrã)
+- Encarregado: filhos (CRUD), pedidos de inscrição (CRUD), pagamentos com comprovativo (foto/PDF)
+- Admin: aprovar pedidos e atribuir professor, criar professores, validar/rejeitar pagamentos, filtros, exportar Excel e PDF
+- Professor: calendário semanal, cancelar/restaurar aula com aviso por WhatsApp, alunos, registo de aulas
+
+## Notas
+- Para repor os dados iniciais: apague o localStorage do site (F12 → Application → Local Storage).
+- Comprovativos ficam em base64 no localStorage (máx. 1,5 MB cada).
+- As fontes vêm do Google Fonts; sem internet usa fontes do sistema.
